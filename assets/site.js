@@ -25,16 +25,19 @@ function dongu(el, fps, ciz) {
 new IntersectionObserver(e => e.forEach(x => x.target.classList.toggle('uzak', !x.isIntersecting))).observe(document.querySelector('.bant') || document.body);
 
 async function sahne(el) {
-  const c = el.querySelector('canvas'), x = c.getContext('2d'), odak = +el.dataset.odak || 600;
+  const c = el.querySelector('canvas'), x = c.getContext('2d'), kutu = el.parentElement.querySelector('.kutu');
   const [gok, bulut, on, ucan, kom] = await Promise.all(['gok', 'bulut', 'on', 'ucan', 'komutanlar'].map(a => resim(`/assets/${a}.png`)));
   c.width = 840; c.height = 360;
   const olc = () => {
+    // telefonda manzara kutunun üstünde biter: karakterleri örtmez; sütun dar olduğundan odak onlara kayar
+    const dar = innerWidth <= 820, odak = Math.max(+el.dataset.odak || 600, dar ? 545 : 0);
+    el.style.bottom = dar && kutu ? kutu.offsetHeight + 8 + 'px' : '';
     const w = el.clientWidth, h = el.clientHeight, d = devicePixelRatio || 1;
     const k = Math.max(Math.ceil(w / 840 * d - .01), Math.round(Math.min(h * .85 / 360, w / 350) * d), 1) / d;   // tam katlı piksel
     const g = w / k, sol = Math.min(Math.max(odak - g / 2, 0), 840 - g);
     c.style.width = 840 * k + 'px'; c.style.height = 360 * k + 'px'; c.style.left = -Math.round(sol * k * d) / d + 'px';
   };
-  olc(); new ResizeObserver(olc).observe(el);
+  olc(); const go = new ResizeObserver(olc); go.observe(el); if (kutu) go.observe(kutu);
   let hedef = 0, p = 0; el.parentElement.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') hedef = e.clientX / innerWidth - .5; });
   const r = (a, b) => a + Math.random() * (b - a);
   const zerre = Array.from({ length: 46 }, (_, i) => ({ tur: i < 16 ? 'kure' : i < 26 ? 'kristal' : 'toz', o: Math.random() }));
@@ -47,7 +50,8 @@ async function sahne(el) {
   zerre.forEach(z => { const o = z.o; dogur(z); z.o = o; });
   const damla = { y: 0, t: 0 };
   // komutanların nefesi: üst gövde 1 piksel iner kalkar. [sol, sağ] = komutanlar.png içindeki sütunlar
-  const nefes = [[0, 90, 0], [90, 192, 1.1], [192, 262, 2.3], [262, 321, 3.2]];
+  const KX = 433, KY = 209;   // gorsel.py çıktısındaki 'komutan' kutusunun sol üstü (ana_menu_komutanlar.png)
+  const nefes = [[0, 81, 0], [81, 240, 1.1], [240, 349, 2.6]];
   let once = 0;
   const ciz = t => {
     const dt = Math.min(.1, t - once); once = t; p += (hedef - p) * (1 - Math.exp(-4 * dt));
@@ -61,8 +65,8 @@ async function sahne(el) {
     x.globalCompositeOperation = 'lighter';
     for (const [cx, cy, R, renk, h] of [[214, 134, 40, '58,190,230', 1.3], [549, 168, 26, '120,220,255', 2.1]]) for (let i = 3; i; i--) { x.fillStyle = `rgba(${renk},${.05 + .025 * Math.sin(t * h + i)})`; x.beginPath(); x.arc(cx, cy, Math.round(R * i / 3), 0, 7); x.fill(); }
     x.globalCompositeOperation = 'source-over';
-    x.drawImage(kom, 450, 204);
-    for (const [a, b, f] of nefes) if (Math.sin(t * 2.1 + f) > .2) x.drawImage(kom, a, 0, b - a, 74, 450 + a, 205, b - a, 74);
+    x.drawImage(kom, KX, KY);
+    for (const [a, b, f] of nefes) if (Math.sin(t * 2.1 + f) > .2) x.drawImage(kom, a, 0, b - a, 74, KX + a, KY + 1, b - a, 74);
     for (const z of zerre) { z.o += dt / z.s; if (z.o >= 1) dogur(z); z.x += z.vx * dt; z.y += z.vy * dt; if (z.o > .75 && ((t * 12) | 0) % 2) continue; x.fillStyle = z.c; x.fillRect(z.x | 0, z.y | 0, z.b, z.b); }
   };
   ciz(1); el.classList.add('canli');

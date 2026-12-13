@@ -71,7 +71,7 @@ figcaption{font-size:16px;line-height:1.45;padding:12px 4px 0;color:#c9c3d4}
 .harita{display:grid;grid-template-columns:repeat(3,1fr);gap:32px 24px;margin-top:36px}
 .harita figcaption{font:26px/1 Jersey,sans-serif;color:var(--krem);padding-top:10px}
 .sade{columns:2;column-gap:56px;padding-left:1.1em;margin:8px 0 0}.sade li{break-inside:avoid;margin-bottom:12px}
-.komutan{width:321px;max-width:100%;margin-bottom:8px}
+.komutan{width:268px;max-width:100%;margin-bottom:8px}
 
 /* Blind Knight: kendi dünyası */
 .bk{--zemin:#12200f;--alt:#f2b33d;background:var(--zemin);color:#f6edd6;position:relative;overflow:hidden}
