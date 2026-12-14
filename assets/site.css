@@ -1,6 +1,6 @@
 /* MEK Studios. Renk ve çerçeveler oyunun arayüzünden: lacivert plaka, pirinç kenar, parşömen sayfa. */
 @font-face{font-family:Jersey;src:url(/assets/jersey15.woff2) format("woff2");font-display:swap}
-:root{--gece:#0a1120;--lac:#1f2e4c;--pir:#f4b43a;--pir2:#c08a2e;--par:#f3e6c4;--kart:#fff8e6;--mur:#1d1626;--soluk:#5b4a36;--tur:#3ad6c6;--gok:#1a1636;--krem:#fff8ea;--en:min(1120px,100% - 40px)}
+:root{--gece:#0a1120;--lac:#1f2e4c;--pir:#f4b43a;--pir2:#c08a2e;--par:#f3e6c4;--kart:#fff8e6;--mur:#1d1626;--soluk:#5b4a36;--tur:#3ad6c6;--gok:#070b1e;--krem:#fff8ea;--en:min(1120px,100% - 40px)}
 *{box-sizing:border-box}
 html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--gece);color:var(--krem);font:18px/1.6 Charter,"Iowan Old Style","Noto Serif",Georgia,serif}
@@ -57,7 +57,7 @@ a{color:inherit;text-underline-offset:.18em}
 .yazi{display:flex;flex-direction:column;justify-content:center;gap:18px;align-items:flex-start}
 .yazi p{max-width:46ch}.panel .not{color:var(--soluk)}
 .kule{display:flex;flex-direction:column;align-items:center;gap:20px}
-.kule .tuval{position:relative;width:298px;height:478px;max-width:100%}
+.kule .tuval{position:relative;width:224px;height:490px;max-width:100%}
 .kule .tuval>*{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;object-fit:contain}
 .kule .dugme{display:none}.js .kule .dugme{display:inline-flex}
 .kare{padding:24px 0 96px}.kare h2{margin-bottom:12px}.kare .giris{max-width:60ch;margin-bottom:32px}
@@ -114,7 +114,7 @@ html[data-l] .bk-metin .dilnav{display:none}
  .panel{border-width:24px;border-image-width:24px}.masa{padding:44px 0}.acik{grid-template-columns:1fr}.acik::before{display:none}.acik>*{padding:14px 4px}
  .iki-sutun,.bk .bant,.bk .uc{grid-template-columns:1fr}.bk .bant{padding:56px 0;gap:28px}.halka{max-width:280px}.bk .halka-once .halka{order:-1}
  .dalga{grid-template-columns:repeat(8,1fr)}.harita{grid-template-columns:1fr}
- .sade{columns:1}.kare{padding-bottom:64px}.kule .tuval{width:223px;height:358px}
+ .sade{columns:1}.kare{padding-bottom:64px}.kule .tuval{width:168px;height:368px}
 }
 @media(max-width:359px){.ust .en-kap{gap:4px 8px}.marka{font-size:22px!important;gap:8px;white-space:nowrap}.marka img{width:24px;height:24px}.dil button{min-width:40px;font-size:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.halka i{animation:none;opacity:.5}.halka i:nth-child(1){transform:scale(.6)}.halka i:nth-child(2){transform:scale(.78)}.halka i:nth-child(3){transform:scale(.97)}}

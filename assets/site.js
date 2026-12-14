@@ -1,5 +1,6 @@
-// Dil düğmesi, canlı gün batımı sahnesi, mürekkeple yazılan Kule, kulak denemesi. Dış kütüphane yok, izleme yok.
+// Dil düğmesi, canlı gece sahnesi, mürekkeple yazılan Kule, kulak denemesi. Dış kütüphane yok, izleme yok.
 (() => {
+const sv = '?' + (document.currentScript.src.split('?')[1] || '');   // görseller de sürümle istenir, eski önbellek karışmaz
 const kok = document.documentElement, az = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, k = document) => [...k.querySelectorAll(s)];
 
@@ -26,11 +27,11 @@ new IntersectionObserver(e => e.forEach(x => x.target.classList.toggle('uzak', !
 
 async function sahne(el) {
   const c = el.querySelector('canvas'), x = c.getContext('2d'), kutu = el.parentElement.querySelector('.kutu');
-  const [gok, bulut, on, ucan, kom] = await Promise.all(['gok', 'bulut', 'on', 'ucan', 'komutanlar'].map(a => resim(`/assets/${a}.png`)));
+  const [gok, bulut, on, ucan, kom, sim] = await Promise.all(['gok', 'bulut', 'on', 'ucan', 'komutanlar', 'simsek'].map(a => resim(`/assets/${a}.png` + sv)));
   c.width = 840; c.height = 360;
   const olc = () => {
     // telefonda manzara kutunun üstünde biter: karakterleri örtmez; sütun dar olduğundan odak onlara kayar
-    const dar = innerWidth <= 820, odak = Math.max(+el.dataset.odak || 600, dar ? 545 : 0);
+    const dar = innerWidth <= 820, odak = Math.max(+el.dataset.odak || 600, dar ? 612 : 0);
     el.style.bottom = dar && kutu ? kutu.offsetHeight + 8 + 'px' : '';
     const w = el.clientWidth, h = el.clientHeight, d = devicePixelRatio || 1;
     const k = Math.max(Math.ceil(w / 840 * d - .01), Math.round(Math.min(h * .85 / 360, w / 350) * d), 1) / d;   // tam katlı piksel
@@ -43,27 +44,28 @@ async function sahne(el) {
   const zerre = Array.from({ length: 46 }, (_, i) => ({ tur: i < 16 ? 'kure' : i < 26 ? 'kristal' : 'toz', o: Math.random() }));
   const dogur = z => {
     z.o = 0;
-    if (z.tur === 'kure') Object.assign(z, { x: r(192, 238), y: r(108, 156), vx: r(-3, 7), vy: r(-13, -5), s: r(2, 5), c: Math.random() < .6 ? '#3ad6f0' : '#8a4fe0', b: Math.random() < .3 ? 2 : 1 });
-    else if (z.tur === 'kristal') Object.assign(z, { x: r(532, 560), y: r(140, 190), vx: r(-3, 3), vy: r(-9, -4), s: r(1.5, 3.5), c: '#bdf3ff', b: 1 });
-    else Object.assign(z, { x: r(-40, 820), y: r(222, 350), vx: r(9, 24), vy: r(-1.5, .5), s: r(4, 9), c: Math.random() < .5 ? '#e8b070' : '#fcd27c', b: 1 });
+    if (z.tur === 'kure') Object.assign(z, { x: r(612, 666), y: r(58, 104), vx: r(-5, 5), vy: r(-9, 4), s: r(2, 5), c: Math.random() < .6 ? '#3ad6f0' : '#8a4fe0', b: Math.random() < .3 ? 2 : 1 });
+    else if (z.tur === 'kristal') Object.assign(z, { x: r(442, 451), y: r(156, 164), vx: r(-3, 5), vy: r(-14, -6), s: r(1, 2.5), c: Math.random() < .5 ? '#ffb848' : '#f08030', b: 1 });
+    else Object.assign(z, { x: r(-40, 820), y: r(222, 350), vx: r(9, 24), vy: r(-1.5, .5), s: r(4, 9), c: Math.random() < .5 ? '#5f8aa0' : '#9cc0cc', b: 1 });
   };
   zerre.forEach(z => { const o = z.o; dogur(z); z.o = o; });
-  const damla = { y: 0, t: 0 };
+  // şimşekler: her biri kendi aralığında kısa çakar; ekran hiç parlamaz
+  const cakis = [[548, 602, 6.1, 1.2], [696, 742, 7.3, 3.9], [742, 812, 8.9, 0]];
   // komutanların nefesi: üst gövde 1 piksel iner kalkar. [sol, sağ] = komutanlar.png içindeki sütunlar
-  const KX = 433, KY = 209;   // gorsel.py çıktısındaki 'komutan' kutusunun sol üstü (ana_menu_komutanlar.png)
-  const nefes = [[0, 81, 0], [81, 240, 1.1], [240, 349, 2.6]];
+  const KX = 416, KY = 213;   // gorsel.py çıktısındaki 'komutan' kutusunun sol üstü (ana_menu_komutanlar.png)
+  const nefes = [[0, 66, 0], [131, 270, 1.1], [274, 383, 2.6]];
   let once = 0;
   const ciz = t => {
     const dt = Math.min(.1, t - once); once = t; p += (hedef - p) * (1 - Math.exp(-4 * dt));
     const kay = Math.round(p * -14);
     x.clearRect(0, 0, 840, 360); x.drawImage(gok, kay - 40, 0);
     [[0, 70, 1.6], [70, 132, 2.6], [132, 220, 4]].forEach(([a, b, v]) => { const o = Math.round((t * v + 1e3) % 840) + kay; for (const q of [o - 840, o, o + 840]) if (q < 840) x.drawImage(bulut, 0, a, 840, b - a, q, a, 840, b - a); });
-    const uy = 73 + Math.round(Math.sin(t * 1.7) * 4), ux = 401 + Math.round(Math.sin(t * .6) * 7); x.drawImage(ucan, ux, uy);
-    damla.t += dt; if (damla.t > 1.6) { damla.t = 0; damla.x = ux + 47; damla.y = uy + 68; } if (damla.y) { damla.y += (30 + damla.t * 160) * dt; if (damla.y < 300) { x.fillStyle = '#4a2f9a'; x.fillRect(damla.x | 0, damla.y | 0, 2, 3); } }
+    for (const [a, b, sure, f] of cakis) { const u = (t + f) % sure; if (az || u < .5) { x.globalAlpha = az ? 1 : Math.min(1, (.5 - u) * 4); x.drawImage(sim, a, 0, b - a, 360, a, 0, b - a, 360); } } x.globalAlpha = 1;
+    x.drawImage(ucan, 552 + Math.round(Math.sin(t * .6) * 9), 3 + Math.round(Math.sin(t * 1.7) * 3));   // iki uçan düşman tek resimde
     x.drawImage(on, 0, 0);
-    // kürenin ve Kule kristalinin ışığı: kademeli halkalar
+    // boss çekirdeğinin, Sur Bekçisi'nin ve Kule ateşinin ışığı: kademeli halkalar
     x.globalCompositeOperation = 'lighter';
-    for (const [cx, cy, R, renk, h] of [[214, 134, 40, '58,190,230', 1.3], [549, 168, 26, '120,220,255', 2.1]]) for (let i = 3; i; i--) { x.fillStyle = `rgba(${renk},${.05 + .025 * Math.sin(t * h + i)})`; x.beginPath(); x.arc(cx, cy, Math.round(R * i / 3), 0, 7); x.fill(); }
+    for (const [cx, cy, R, renk, h] of [[639, 77, 30, '58,190,230', 1.3], [96, 163, 20, '58,190,230', 1.9], [446, 164, 18, '255,150,50', 3.4]]) for (let i = 3; i; i--) { x.fillStyle = `rgba(${renk},${.05 + .025 * Math.sin(t * h + i)})`; x.beginPath(); x.arc(cx, cy, Math.round(R * i / 3), 0, 7); x.fill(); }
     x.globalCompositeOperation = 'source-over';
     x.drawImage(kom, KX, KY);
     for (const [a, b, f] of nefes) if (Math.sin(t * 2.1 + f) > .2) x.drawImage(kom, a, 0, b - a, 74, KX + a, KY + 1, b - a, 74);
@@ -75,7 +77,7 @@ async function sahne(el) {
 
 async function kule(el) {
   const tuval = el.querySelector('.tuval'), img = tuval.querySelector('img'), dugme = el.querySelector('button');
-  const [renk, cizgi] = await Promise.all([resim('/assets/kule.png'), resim('/assets/kule_cizgi.png')]);
+  const [renk, cizgi] = await Promise.all([resim('/assets/kule.png' + sv), resim('/assets/kule_cizgi.png' + sv)]);
   const W = renk.width, H = renk.height, c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }); c.width = W; c.height = H; c.setAttribute('aria-hidden', 'true');
   const oku = i => { x.clearRect(0, 0, W, H); x.drawImage(i, 0, 0); return x.getImageData(0, 0, W, H).data; };
   const R = oku(renk), C = oku(cizgi), cik = x.createImageData(W, H), D = cik.data, var_ = new Float32Array(W * H);
