@@ -1,0 +1,34 @@
+/* Gunner Seat, Düğün Konvoyu, Kaçan Boğa. Üretici: GameIdeal/magaza/arac/site.py */
+@font-face{font-family:Russo;src:url(/assets/russo.ttf) format("truetype");font-display:swap}
+.oy{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--z);color:var(--y);--bf:Russo,"Arial Black",sans-serif}
+.oy h1,.oy .oz h3,.oy .bil h2,.oy .pano p,.oy.bnt h2{font-family:var(--bf);font-weight:var(--bk,400);line-height:1.08}
+.oy .ust{background:var(--u);position:relative;color:var(--krem)}.oy .son{color:var(--krem)}.son .en-kap{gap:28px 34px}
+.oy .vit{position:relative;min-height:min(74svh,680px);display:flex;align-items:flex-end;overflow:hidden}
+.oy .vit>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.oy .vit .en-kap{position:relative;padding:40px 0}
+.oy .pano{display:inline-flex;align-items:center;gap:24px;padding:22px 30px 22px 22px;max-width:100%;background:var(--p);color:var(--py)}
+.oy .pano .ik{width:104px;height:104px;border-radius:22%;flex:none}.oy .pano h1{font-size:clamp(32px,5vw,62px)}.oy .pano p{font-size:clamp(18px,2.1vw,25px);margin-top:8px}
+.oy .ser{height:18px}
+.oy .ikile{display:grid;grid-template-columns:7fr 4fr;gap:32px 72px;align-items:center;padding:64px 0}
+.oy .uzun{font-size:clamp(20px,2.1vw,25px);line-height:1.5}
+.oy .yk{font-weight:700;margin-bottom:14px}.oy .dg{display:inline-block;min-height:52px;padding:14px 24px;font:700 18px/1.3 system-ui,sans-serif;text-decoration:none;background:var(--a);color:var(--ay)}.oy .dg:hover{filter:brightness(1.1)}
+.oy .kareler{padding:0 0 72px}.oy .kareler .en-kap{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}.oy .kareler figure:first-child{grid-column:1/-1}
+.oy .kareler img{display:block;width:100%}.oy figcaption{color:inherit;opacity:.85}
+.oy .oz{background:var(--i);padding:72px 0}.oy .oz .en-kap{display:grid;grid-template-columns:repeat(2,1fr);gap:40px 64px}.oy .oz h3{font-size:27px;margin-bottom:10px;color:var(--b)}
+.oy .bil{padding:64px 0 80px}.oy .bil h2{font-size:32px;margin-bottom:12px}.oy .bil ul{padding-left:1.1em;margin:0 0 22px}.oy .bil li{margin-bottom:8px}
+.oy .metin{background:var(--z);padding:64px 0 80px}.oy .metin article{width:min(820px,100% - 24px);margin-inline:auto;padding:clamp(22px,5vw,52px);background:var(--i);color:var(--iy,var(--y))}
+.oy .metin h1{font-size:clamp(28px,4.4vw,42px)}.oy .metin h2{font:700 23px/1.25 system-ui,sans-serif;color:var(--b)}.oy .metin a{color:var(--b)}html[data-l] .oy .dilnav{display:none}
+.gs2{--z:#14100d;--i:#211a15;--y:#e9e2d3;--b:#e2a921;--a:#e2a921;--ay:#14100d;--p:rgba(16,12,9,.86);--py:#fff3d8;--u:#14100d}
+.gs2 .ser{background:repeating-linear-gradient(-55deg,#e2a921 0 26px,#14100d 26px 52px)}.gs2 .pano{border-left:10px solid #e2a921}.gs2 .oz .en-kap>div{border-top:3px solid #e2a921;padding-top:18px}
+.dk{--z:#fff6e4;--i:#ffe9c7;--y:#3a1a2b;--b:#b51b3a;--a:#c8213f;--ay:#fff;--p:#c8213f;--py:#fff;--u:#7d1230;--bf:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Trebuchet MS",sans-serif;--bk:800}
+.dk .pano{border-radius:26px;outline:3px solid #fff;outline-offset:-10px}.dk .dg{border-radius:999px}.dk .kareler img{border-radius:22px}
+.dk .ser{height:44px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='44'%3E%3Cpath d='M0 3h240' stroke='%237d1230' stroke-width='4'/%3E%3Cpath d='M8 4h44L30 38z' fill='%23c8213f'/%3E%3Cpath d='M68 4h44L90 38z' fill='%230d8f98'/%3E%3Cpath d='M128 4h44l-22 34z' fill='%23f0a51c'/%3E%3Cpath d='M188 4h44l-22 34z' fill='%237a3fa0'/%3E%3C/svg%3E") repeat-x center top}
+.kb{--z:#f4e6c8;--i:#9b2519;--iy:#fff6e6;--y:#3a1a10;--b:#8d2117;--a:#a92c1f;--ay:#fff6e6;--p:repeating-linear-gradient(0deg,#0000 0 44px,#0003 44px 47px),#a92c1f;--py:#fff6e6;--u:#5d140c}
+.kb .pano{border:9px solid #fbf1de;box-shadow:0 8px 0 #0004}.kb .ser{background:linear-gradient(#5fa03c,#4b8a2e)}.kb .kareler img{border:9px solid #fff8ea;box-shadow:0 6px 0 #0002}.kb .dg{box-shadow:inset 0 -5px 0 #74190f}
+.kb .oz{background:repeating-linear-gradient(0deg,#0000 0 64px,#0002 64px 67px),#9b2519;color:#fff6e6}.kb .oz h3{color:#ffd98a}.kb .metin article{background:#fffaf0;color:#3a1a10;border:12px solid #9b2519}
+.bnt{padding:72px 0}.bnt .en-kap{display:grid;grid-template-columns:7fr 5fr;gap:44px;align-items:center}.bnt.ters .en-kap{grid-template-columns:5fr 7fr}.bnt.ters .gor{order:2}
+.bnt h2{font-size:clamp(32px,4.4vw,52px)}.bnt .yaz{display:flex;flex-direction:column;gap:16px;align-items:flex-start}.bnt .gor img{display:block;width:100%}.dk.bnt .gor img{border-radius:22px}.kb.bnt .gor img{border:9px solid #fff8ea}
+.bnt .yk{margin:0}
+.ust nav{flex-wrap:wrap;gap:0 22px}.ust a{white-space:nowrap}
+@media(max-width:1000px){.ust .en-kap{flex-wrap:wrap}.ust nav{order:3;width:100%;margin:0;gap:0 18px}.ust a{font-size:21px;padding:8px 0}.dil{margin-left:auto}}
+@media(max-width:820px){.oy .ikile,.oy .kareler .en-kap,.oy .oz .en-kap,.bnt .en-kap,.bnt.ters .en-kap{grid-template-columns:1fr}.bnt.ters .gor{order:0}.oy .pano{gap:14px;padding:14px}.oy .pano .ik{width:68px;height:68px}.oy .ikile{padding:44px 0}.bnt{padding:52px 0}.sahne .en-kap{padding-top:150px}}
